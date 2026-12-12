@@ -31,6 +31,7 @@ from vllm.model_executor.layers.quantization.compressed_tensors.schemes import (
     CompressedTensorsW4A4Fp4,
     CompressedTensorsW4A4Mxfp4,
 )
+from vllm.model_executor.layers.quantization.mxfp4 import PackedMxfp4MoEMethod
 from vllm.model_executor.model_loader.weight_utils import default_weight_loader
 from vllm.platforms import current_platform
 
@@ -52,6 +53,7 @@ MOE_METHODS = {
         16,
     ),
     "mxfp4": (lambda moe: CompressedTensorsW4A4Mxfp4MoEMethod(moe), 640, 32),
+    "mxfp4a16": (PackedMxfp4MoEMethod, 640, 32),
 }
 
 
